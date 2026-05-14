@@ -109,7 +109,7 @@ class _EventsListScreenState extends State<EventsListScreen> {
                               horizontal: 14, vertical: 6),
                           decoration: BoxDecoration(
                             color:
-                                isSelected ? color : color.withOpacity(0.1),
+                                isSelected ? color : color.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: Text(

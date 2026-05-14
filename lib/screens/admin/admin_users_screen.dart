@@ -240,7 +240,7 @@ class _UserTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         boxShadow: AppTheme.cardShadow,
         border: isSuspended
-            ? Border.all(color: AppTheme.error.withOpacity(0.2))
+            ? Border.all(color: AppTheme.error.withValues(alpha: 0.2))
             : null,
       ),
       child: Row(
@@ -250,7 +250,7 @@ class _UserTile extends StatelessWidget {
             width: 46,
             height: 46,
             decoration: BoxDecoration(
-              color: _roleColor.withOpacity(0.12),
+              color: _roleColor.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(13),
             ),
             child: Center(
@@ -289,7 +289,7 @@ class _UserTile extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 7, vertical: 2),
                         decoration: BoxDecoration(
-                          color: AppTheme.error.withOpacity(0.1),
+                          color: AppTheme.error.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
@@ -318,7 +318,7 @@ class _UserTile extends StatelessWidget {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                   decoration: BoxDecoration(
-                    color: _roleColor.withOpacity(0.1),
+                    color: _roleColor.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
@@ -471,7 +471,7 @@ class _RoleChip extends StatelessWidget {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? color : color.withOpacity(0.1),
+          color: isSelected ? color : color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(20),
         ),
         child: Text(

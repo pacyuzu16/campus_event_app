@@ -31,7 +31,7 @@ class _BottomNav extends StatelessWidget {
         color: AppTheme.surface,
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF000000).withOpacity(0.06),
+            color: const Color(0xFF000000).withValues(alpha: 0.06),
             blurRadius: 20,
             offset: const Offset(0, -4),
           ),
@@ -46,6 +46,7 @@ class _BottomNav extends StatelessWidget {
               _NavItem(icon: Icons.home_rounded, label: 'Home', index: 0, current: currentIndex, onTap: onTap),
               _NavItem(icon: Icons.explore_rounded, label: 'Events', index: 1, current: currentIndex, onTap: onTap),
               _NavItem(icon: Icons.bookmark_rounded, label: 'My Events', index: 2, current: currentIndex, onTap: onTap),
+              _NavItem(icon: Icons.person_rounded, label: 'Profile', index: 3, current: currentIndex, onTap: onTap),
             ],
           ),
         ),

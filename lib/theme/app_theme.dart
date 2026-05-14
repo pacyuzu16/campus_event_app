@@ -36,12 +36,12 @@ class AppTheme {
     }
   }
 
-  static Color categoryBg(String cat) => categoryColor(cat).withOpacity(0.12);
+  static Color categoryBg(String cat) => categoryColor(cat).withValues(alpha: 0.12);
 
   // ── Shadows ───────────────────────────────────────────────────
   static List<BoxShadow> get cardShadow => [
     BoxShadow(
-      color: const Color(0xFF000000).withOpacity(0.06),
+      color: const Color(0xFF000000).withValues(alpha: 0.06),
       blurRadius: 20,
       offset: const Offset(0, 4),
     ),
@@ -49,7 +49,7 @@ class AppTheme {
 
   static List<BoxShadow> get elevatedShadow => [
     BoxShadow(
-      color: accent.withOpacity(0.25),
+      color: accent.withValues(alpha: 0.25),
       blurRadius: 20,
       offset: const Offset(0, 8),
     ),

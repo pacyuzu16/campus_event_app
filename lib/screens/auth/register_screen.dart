@@ -109,7 +109,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   'Join the UR campus community',
                   style: GoogleFonts.poppins(
                     fontSize: 15,
-                    color: Colors.white.withOpacity(0.75),
+                    color: Colors.white.withValues(alpha: 0.75),
                   ),
                 ),
               ],
@@ -211,8 +211,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 Icon(Icons.person_outline, size: 20),
                           ),
                           validator: (v) {
-                            if (v == null || v.trim().isEmpty)
+                            if (v == null || v.trim().isEmpty) {
                               return 'Name is required';
+                            }
                             if (v.trim().length < 2) return 'Enter your full name';
                             return null;
                           },
@@ -227,10 +228,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 Icon(Icons.email_outlined, size: 20),
                           ),
                           validator: (v) {
-                            if (v == null || v.trim().isEmpty)
+                            if (v == null || v.trim().isEmpty) {
                               return 'Email is required';
-                            if (!v.contains('@'))
+                            }
+                            if (!v.contains('@')) {
                               return 'Enter a valid email';
+                            }
                             return null;
                           },
                         ),
@@ -254,8 +257,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             ),
                           ),
                           validator: (v) {
-                            if (v == null || v.isEmpty)
+                            if (v == null || v.isEmpty) {
                               return 'Password is required';
+                            }
                             if (v.length < 6) return 'Minimum 6 characters';
                             return null;
                           },
@@ -280,10 +284,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             ),
                           ),
                           validator: (v) {
-                            if (v == null || v.isEmpty)
+                            if (v == null || v.isEmpty) {
                               return 'Please confirm password';
-                            if (v != _passCtrl.text)
+                            }
+                            if (v != _passCtrl.text) {
                               return 'Passwords do not match';
+                            }
                             return null;
                           },
                         ),
@@ -301,7 +307,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               onPressed: auth.isLoading ? null : _submit,
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: auth.isLoading
-                                    ? AppTheme.accent.withOpacity(0.5)
+                                    ? AppTheme.accent.withValues(alpha: 0.5)
                                     : Colors.transparent,
                                 shadowColor: Colors.transparent,
                                 shape: RoundedRectangleBorder(

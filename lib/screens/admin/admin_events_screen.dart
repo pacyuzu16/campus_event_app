@@ -218,7 +218,7 @@ class _AdminEventTile extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 2),
                             decoration: BoxDecoration(
-                              color: catColor.withOpacity(0.1),
+                              color: catColor.withValues(alpha: 0.1),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
@@ -294,7 +294,7 @@ class _AdminEventTile extends StatelessWidget {
                               color: AppTheme.error, fontWeight: FontWeight.w600)),
                       style: OutlinedButton.styleFrom(
                         side: BorderSide(
-                            color: AppTheme.error.withOpacity(0.4)),
+                            color: AppTheme.error.withValues(alpha: 0.4)),
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(10)),

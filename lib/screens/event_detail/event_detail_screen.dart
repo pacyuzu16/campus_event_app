@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -7,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../../models/event.dart';
 import '../../providers/events_provider.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/event_card.dart' show buildEventImage;
 
 class EventDetailScreen extends StatefulWidget {
   final String eventId;
@@ -78,7 +78,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                 onTap: () => context.pop(),
                 child: Container(
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.4),
+                    color: Colors.black.withValues(alpha: 0.4),
                     borderRadius: BorderRadius.circular(11),
                   ),
                   child: const Icon(Icons.arrow_back_ios_new_rounded,
@@ -96,7 +96,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                     height: 38,
                     margin: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.4),
+                      color: Colors.black.withValues(alpha: 0.4),
                       borderRadius: BorderRadius.circular(11),
                     ),
                     child: _saveLoading
@@ -124,20 +124,14 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
               background: Stack(
                 fit: StackFit.expand,
                 children: [
-                  event.imageUrl != null
-                      ? CachedNetworkImage(
-                          imageUrl: event.imageUrl!,
-                          fit: BoxFit.cover,
-                          placeholder: (_, __) =>
-                              Container(color: catColor.withOpacity(0.2)),
-                          errorWidget: (_, __, ___) =>
-                              Container(color: catColor.withOpacity(0.2)),
-                        )
-                      : Container(
-                          color: catColor.withOpacity(0.2),
-                          child: Icon(Icons.event_rounded,
-                              color: catColor, size: 60),
-                        ),
+                  buildEventImage(
+                    imageUrl: event.imageUrl,
+                    fallbackColor: catColor.withValues(alpha: 0.2),
+                    fallback: Container(
+                      color: catColor.withValues(alpha: 0.2),
+                      child: Icon(Icons.event_rounded, color: catColor, size: 60),
+                    ),
+                  ),
                   // Dark gradient
                   Positioned.fill(
                     child: DecoratedBox(
@@ -147,7 +141,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           end: Alignment.bottomCenter,
                           colors: [
                             Colors.transparent,
-                            Colors.black.withOpacity(0.6),
+                            Colors.black.withValues(alpha: 0.6),
                           ],
                           stops: const [0.45, 1.0],
                         ),
@@ -213,7 +207,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                         padding: const EdgeInsets.symmetric(
                             horizontal: 10, vertical: 5),
                         decoration: BoxDecoration(
-                          color: AppTheme.success.withOpacity(0.1),
+                          color: AppTheme.success.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Row(
@@ -239,7 +233,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 10, vertical: 5),
                           decoration: BoxDecoration(
-                            color: AppTheme.accent.withOpacity(0.1),
+                            color: AppTheme.accent.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Row(
@@ -357,7 +351,7 @@ class _EventDetailScreenState extends State<EventDetailScreen> {
                       onPressed: _rsvpLoading ? null : _toggleRsvp,
                       style: ElevatedButton.styleFrom(
                         backgroundColor: _rsvpLoading
-                            ? AppTheme.accent.withOpacity(0.5)
+                            ? AppTheme.accent.withValues(alpha: 0.5)
                             : Colors.transparent,
                         shadowColor: Colors.transparent,
                         shape: RoundedRectangleBorder(
@@ -446,7 +440,7 @@ class _DetailRow extends StatelessWidget {
           width: 38,
           height: 38,
           decoration: BoxDecoration(
-            color: iconColor.withOpacity(0.12),
+            color: iconColor.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(11),
           ),
           child: Icon(icon, color: iconColor, size: 18),

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../models/user_model.dart';
 import '../providers/auth_provider.dart';
@@ -9,6 +8,7 @@ import '../screens/home/home_screen.dart';
 import '../screens/events/events_list_screen.dart';
 import '../screens/event_detail/event_detail_screen.dart';
 import '../screens/my_events/my_events_screen.dart';
+import '../screens/student/profile_screen.dart';
 import '../screens/organizer/organizer_dashboard_screen.dart';
 import '../screens/organizer/create_edit_event_screen.dart';
 import '../screens/admin/admin_dashboard_screen.dart';
@@ -96,6 +96,12 @@ class AppRouter {
               GoRoute(
                 path: '/student/my-events',
                 builder: (_, __) => const MyEventsScreen(),
+              ),
+            ]),
+            StatefulShellBranch(routes: [
+              GoRoute(
+                path: '/student/profile',
+                builder: (_, __) => const ProfileScreen(),
               ),
             ]),
           ],

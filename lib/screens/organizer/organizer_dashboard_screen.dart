@@ -81,7 +81,7 @@ class _OrganizerDashboardScreenState extends State<OrganizerDashboardScreen> {
                                       'Manage and create your events',
                                       style: GoogleFonts.poppins(
                                         fontSize: 13,
-                                        color: Colors.white.withOpacity(0.72),
+                                        color: Colors.white.withValues(alpha: 0.72),
                                       ),
                                     ),
                                   ],
@@ -97,7 +97,7 @@ class _OrganizerDashboardScreenState extends State<OrganizerDashboardScreen> {
                                   width: 40,
                                   height: 40,
                                   decoration: BoxDecoration(
-                                    color: Colors.white.withOpacity(0.15),
+                                    color: Colors.white.withValues(alpha: 0.15),
                                     borderRadius: BorderRadius.circular(11),
                                   ),
                                   child: const Icon(Icons.logout_rounded,
@@ -319,9 +319,9 @@ class _StatChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.13),
+        color: Colors.white.withValues(alpha: 0.13),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white.withOpacity(0.2)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
       ),
       child: Column(
         children: [
@@ -347,7 +347,7 @@ class _StatChip extends StatelessWidget {
             label,
             style: GoogleFonts.poppins(
               fontSize: 10,
-              color: Colors.white.withOpacity(0.7),
+              color: Colors.white.withValues(alpha: 0.7),
             ),
           ),
         ],
@@ -405,7 +405,7 @@ class _OrganizerEventTile extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 2),
                       decoration: BoxDecoration(
-                        color: statusColor.withOpacity(0.12),
+                        color: statusColor.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
@@ -422,7 +422,7 @@ class _OrganizerEventTile extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 8, vertical: 2),
                       decoration: BoxDecoration(
-                        color: catColor.withOpacity(0.1),
+                        color: catColor.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
@@ -495,7 +495,7 @@ class _OrganizerEventTile extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
                 style: IconButton.styleFrom(
-                  backgroundColor: AppTheme.error.withOpacity(0.1),
+                  backgroundColor: AppTheme.error.withValues(alpha: 0.1),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(10)),
                 ),

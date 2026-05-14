@@ -2,7 +2,6 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../../models/event.dart';
 import '../../providers/auth_provider.dart';
@@ -127,7 +126,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                           const SizedBox(height: 28),
                           _sectionTitle('RSVP Trend — Last 7 Days'),
                           const SizedBox(height: 12),
-                          _RsvpTrendCard(trend: _rsvpTrend, days: _trendDays),
+                          const _RsvpTrendCard(trend: _rsvpTrend, days: _trendDays),
 
                           // ── Events by Category ───────────────────
                           const SizedBox(height: 28),
@@ -211,7 +210,7 @@ class _HeroHeader extends StatelessWidget {
           Text(
             '${_greeting()},',
             style: GoogleFonts.poppins(
-              color: Colors.white.withOpacity(0.75),
+              color: Colors.white.withValues(alpha: 0.75),
               fontSize: 14,
               fontWeight: FontWeight.w400,
             ),
@@ -230,9 +229,9 @@ class _HeroHeader extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.15),
+              color: Colors.white.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: Colors.white.withOpacity(0.2)),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
             ),
             child: Text(
               'Platform Administrator',
@@ -284,14 +283,14 @@ class _HeaderMetric extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.12),
+          color: Colors.white.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: Colors.white.withOpacity(0.15)),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.15)),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, color: Colors.white.withOpacity(0.8), size: 18),
+            Icon(icon, color: Colors.white.withValues(alpha: 0.8), size: 18),
             const SizedBox(height: 6),
             Text(value,
                 style: GoogleFonts.poppins(
@@ -301,7 +300,7 @@ class _HeaderMetric extends StatelessWidget {
                 )),
             Text(label,
                 style: GoogleFonts.poppins(
-                  color: Colors.white.withOpacity(0.7),
+                  color: Colors.white.withValues(alpha: 0.7),
                   fontSize: 10,
                   fontWeight: FontWeight.w500,
                 )),
@@ -379,7 +378,7 @@ class _StatTile extends StatelessWidget {
             width: 32,
             height: 32,
             decoration: BoxDecoration(
-              color: item.color.withOpacity(0.12),
+              color: item.color.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(item.icon, color: item.color, size: 17),
@@ -425,11 +424,11 @@ class _PendingAlert extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           gradient: LinearGradient(colors: [
-            AppTheme.warning.withOpacity(0.15),
-            AppTheme.warning.withOpacity(0.05),
+            AppTheme.warning.withValues(alpha: 0.15),
+            AppTheme.warning.withValues(alpha: 0.05),
           ]),
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppTheme.warning.withOpacity(0.35)),
+          border: Border.all(color: AppTheme.warning.withValues(alpha: 0.35)),
         ),
         child: Row(
           children: [
@@ -437,7 +436,7 @@ class _PendingAlert extends StatelessWidget {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: AppTheme.warning.withOpacity(0.18),
+                color: AppTheme.warning.withValues(alpha: 0.18),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Icon(Icons.pending_actions_rounded,
@@ -500,7 +499,7 @@ class _RsvpTrendCard extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: AppTheme.success.withOpacity(0.12),
+                  color: AppTheme.success.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Row(
@@ -606,8 +605,8 @@ class _RsvpTrendCard extends StatelessWidget {
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          AppTheme.accent.withOpacity(0.2),
-                          AppTheme.accent.withOpacity(0.0),
+                          AppTheme.accent.withValues(alpha: 0.2),
+                          AppTheme.accent.withValues(alpha: 0.0),
                         ],
                       ),
                     ),
@@ -638,13 +637,13 @@ class _CategoryBarCard extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.bottomCenter,
             end: Alignment.topCenter,
-            colors: [color.withOpacity(0.6), color],
+            colors: [color.withValues(alpha: 0.6), color],
           ),
           width: 28,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
           backDrawRodData: BackgroundBarChartRodData(
             show: true, toY: 10,
-            color: color.withOpacity(0.07),
+            color: color.withValues(alpha: 0.07),
           ),
         ),
       ],
@@ -935,7 +934,7 @@ class _TopEventsCard extends StatelessWidget {
                   height: 24,
                   decoration: BoxDecoration(
                     color: i == 0
-                        ? AppTheme.warning.withOpacity(0.15)
+                        ? AppTheme.warning.withValues(alpha: 0.15)
                         : const Color(0xFFF0F2F8),
                     borderRadius: BorderRadius.circular(6),
                   ),
@@ -976,7 +975,7 @@ class _TopEventsCard extends StatelessWidget {
                         child: LinearProgressIndicator(
                           value: ratio,
                           minHeight: 6,
-                          backgroundColor: catColor.withOpacity(0.12),
+                          backgroundColor: catColor.withValues(alpha: 0.12),
                           valueColor: AlwaysStoppedAnimation<Color>(catColor),
                         ),
                       ),
@@ -1023,7 +1022,7 @@ class _ActivityFeed extends StatelessWidget {
                       width: 36,
                       height: 36,
                       decoration: BoxDecoration(
-                        color: color.withOpacity(0.12),
+                        color: color.withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(a['icon'] as IconData, color: color, size: 18),
@@ -1088,14 +1087,16 @@ class _ProfileSheetState extends State<_ProfileSheet> {
 
   Future<void> _submitPassword(BuildContext ctx) async {
     if (!_formKey.currentState!.validate()) return;
+    final messenger = ScaffoldMessenger.of(ctx);
+    final navigator = Navigator.of(ctx);
     final ok = await widget.auth.changePassword(
       _currentCtrl.text,
       _newCtrl.text,
     );
     if (!mounted) return;
     if (ok) {
-      Navigator.pop(ctx);
-      ScaffoldMessenger.of(ctx).showSnackBar(
+      navigator.pop();
+      messenger.showSnackBar(
         SnackBar(
           content: Text('Password changed successfully',
               style: GoogleFonts.poppins()),
@@ -1105,7 +1106,7 @@ class _ProfileSheetState extends State<_ProfileSheet> {
         ),
       );
     } else {
-      ScaffoldMessenger.of(ctx).showSnackBar(
+      messenger.showSnackBar(
         SnackBar(
           content: Text(widget.auth.error ?? 'Failed to change password',
               style: GoogleFonts.poppins()),
@@ -1306,7 +1307,7 @@ class _SheetAction extends StatelessWidget {
       leading: Container(
         width: 40, height: 40,
         decoration: BoxDecoration(
-          color: color.withOpacity(0.1),
+          color: color.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Icon(icon, color: color, size: 20),

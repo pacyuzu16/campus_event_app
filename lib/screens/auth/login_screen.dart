@@ -82,7 +82,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       width: 44,
                       height: 44,
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.18),
+                        color: Colors.white.withValues(alpha: 0.18),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: const Icon(Icons.event_rounded,
@@ -116,7 +116,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   'Sign in to discover campus events',
                   style: GoogleFonts.poppins(
                     fontSize: 15,
-                    color: Colors.white.withOpacity(0.75),
+                    color: Colors.white.withValues(alpha: 0.75),
                   ),
                 ),
               ],
@@ -185,7 +185,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               onPressed: auth.isLoading ? null : _submit,
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: auth.isLoading
-                                    ? AppTheme.accent.withOpacity(0.5)
+                                    ? AppTheme.accent.withValues(alpha: 0.5)
                                     : Colors.transparent,
                                 shadowColor: Colors.transparent,
                                 shape: RoundedRectangleBorder(
@@ -362,9 +362,9 @@ class _DemoTile extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: color.withOpacity(0.07),
+          color: color.withValues(alpha: 0.07),
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: color.withOpacity(0.2)),
+          border: Border.all(color: color.withValues(alpha: 0.2)),
         ),
         child: Row(
           children: [

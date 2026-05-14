@@ -1,6 +1,8 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../../models/event.dart';
@@ -23,12 +25,17 @@ class _CreateEditEventScreenState extends State<CreateEditEventScreen> {
   final _titleCtrl = TextEditingController();
   final _descCtrl = TextEditingController();
   final _venueCtrl = TextEditingController();
-  final _imageCtrl = TextEditingController();
+  final _picker = ImagePicker();
 
   String _selectedCategory = 'Tech';
   DateTime _selectedDate = DateTime.now().add(const Duration(days: 7));
   TimeOfDay _selectedTime = const TimeOfDay(hour: 9, minute: 0);
   bool _isSubmitting = false;
+
+  // Holds the picked local file path; null means no new image chosen
+  String? _pickedImagePath;
+  // Holds the existing URL when editing (from server/mock data)
+  String? _existingImageUrl;
 
   Event? _existingEvent;
 
@@ -50,7 +57,7 @@ class _CreateEditEventScreenState extends State<CreateEditEventScreen> {
       _titleCtrl.text = _existingEvent!.title;
       _descCtrl.text = _existingEvent!.description;
       _venueCtrl.text = _existingEvent!.venue;
-      _imageCtrl.text = _existingEvent!.imageUrl ?? '';
+      _existingImageUrl = _existingEvent!.imageUrl;
       _selectedCategory = _existingEvent!.category;
       _selectedDate = _existingEvent!.date;
       _selectedTime = TimeOfDay.fromDateTime(_existingEvent!.date);
@@ -63,9 +70,24 @@ class _CreateEditEventScreenState extends State<CreateEditEventScreen> {
     _titleCtrl.dispose();
     _descCtrl.dispose();
     _venueCtrl.dispose();
-    _imageCtrl.dispose();
     super.dispose();
   }
+
+  Future<void> _pickImage() async {
+    final picked = await _picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 85,
+      maxWidth: 1200,
+    );
+    if (picked != null) {
+      setState(() => _pickedImagePath = picked.path);
+    }
+  }
+
+  void _removeImage() => setState(() {
+        _pickedImagePath = null;
+        _existingImageUrl = null;
+      });
 
   Future<void> _pickDate() async {
     final picked = await showDatePicker(
@@ -118,8 +140,8 @@ class _CreateEditEventScreenState extends State<CreateEditEventScreen> {
       'venue': _venueCtrl.text.trim(),
       'date': _eventDateTime.toIso8601String(),
       'category': _selectedCategory,
-      'image_url':
-          _imageCtrl.text.trim().isEmpty ? null : _imageCtrl.text.trim(),
+      // Prefer newly picked local path; fall back to existing URL
+      'image_url': _pickedImagePath ?? _existingImageUrl,
       'organizer_id': auth.currentUser!.id,
       'organizer_name': auth.currentUser!.name,
     };
@@ -191,10 +213,10 @@ class _CreateEditEventScreenState extends State<CreateEditEventScreen> {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: AppTheme.warning.withOpacity(0.08),
+                  color: AppTheme.warning.withValues(alpha: 0.08),
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                      color: AppTheme.warning.withOpacity(0.3)),
+                      color: AppTheme.warning.withValues(alpha: 0.3)),
                 ),
                 child: Row(
                   children: [
@@ -202,7 +224,7 @@ class _CreateEditEventScreenState extends State<CreateEditEventScreen> {
                       width: 34,
                       height: 34,
                       decoration: BoxDecoration(
-                        color: AppTheme.warning.withOpacity(0.15),
+                        color: AppTheme.warning.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: const Icon(Icons.info_outline,
@@ -226,7 +248,7 @@ class _CreateEditEventScreenState extends State<CreateEditEventScreen> {
               const SizedBox(height: 24),
 
               // Title
-              _FieldLabel('Event Title'),
+              const _FieldLabel('Event Title'),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _titleCtrl,
@@ -243,7 +265,7 @@ class _CreateEditEventScreenState extends State<CreateEditEventScreen> {
               const SizedBox(height: 20),
 
               // Category
-              _FieldLabel('Category'),
+              const _FieldLabel('Category'),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 8,
@@ -258,12 +280,12 @@ class _CreateEditEventScreenState extends State<CreateEditEventScreen> {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 18, vertical: 9),
                       decoration: BoxDecoration(
-                        color: isSelected ? color : color.withOpacity(0.1),
+                        color: isSelected ? color : color.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
                           color: isSelected
                               ? color
-                              : color.withOpacity(0.3),
+                              : color.withValues(alpha: 0.3),
                         ),
                       ),
                       child: Text(
@@ -281,7 +303,7 @@ class _CreateEditEventScreenState extends State<CreateEditEventScreen> {
               const SizedBox(height: 20),
 
               // Date & Time
-              _FieldLabel('Date & Time'),
+              const _FieldLabel('Date & Time'),
               const SizedBox(height: 8),
               Row(
                 children: [
@@ -345,7 +367,7 @@ class _CreateEditEventScreenState extends State<CreateEditEventScreen> {
               const SizedBox(height: 20),
 
               // Venue
-              _FieldLabel('Venue'),
+              const _FieldLabel('Venue'),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _venueCtrl,
@@ -361,7 +383,7 @@ class _CreateEditEventScreenState extends State<CreateEditEventScreen> {
               const SizedBox(height: 20),
 
               // Description
-              _FieldLabel('Description'),
+              const _FieldLabel('Description'),
               const SizedBox(height: 8),
               TextFormField(
                 controller: _descCtrl,
@@ -383,16 +405,14 @@ class _CreateEditEventScreenState extends State<CreateEditEventScreen> {
               ),
               const SizedBox(height: 20),
 
-              // Image URL
-              _FieldLabel('Cover Image URL (optional)'),
+              // Cover image picker
+              const _FieldLabel('Cover Image'),
               const SizedBox(height: 8),
-              TextFormField(
-                controller: _imageCtrl,
-                keyboardType: TextInputType.url,
-                decoration: const InputDecoration(
-                  hintText: 'https://images.unsplash.com/...',
-                  prefixIcon: Icon(Icons.image_outlined, size: 20),
-                ),
+              _ImagePickerField(
+                pickedPath: _pickedImagePath,
+                existingUrl: _existingImageUrl,
+                onPick: _pickImage,
+                onRemove: _removeImage,
               ),
               const SizedBox(height: 32),
 
@@ -409,7 +429,7 @@ class _CreateEditEventScreenState extends State<CreateEditEventScreen> {
                     onPressed: _isSubmitting ? null : _submit,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: _isSubmitting
-                          ? AppTheme.accent.withOpacity(0.5)
+                          ? AppTheme.accent.withValues(alpha: 0.5)
                           : Colors.transparent,
                       shadowColor: Colors.transparent,
                       shape: RoundedRectangleBorder(
@@ -471,6 +491,233 @@ class _FieldLabel extends StatelessWidget {
         fontSize: 14,
         fontWeight: FontWeight.w600,
         color: AppTheme.textPrimary,
+      ),
+    );
+  }
+}
+
+class _ImagePickerField extends StatelessWidget {
+  final String? pickedPath;
+  final String? existingUrl;
+  final VoidCallback onPick;
+  final VoidCallback onRemove;
+
+  const _ImagePickerField({
+    required this.pickedPath,
+    required this.existingUrl,
+    required this.onPick,
+    required this.onRemove,
+  });
+
+  bool get _hasImage => pickedPath != null || existingUrl != null;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: _hasImage ? null : onPick,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        height: 180,
+        width: double.infinity,
+        decoration: BoxDecoration(
+          color: const Color(0xFFF0F2F8),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: _hasImage
+                ? AppTheme.accent.withValues(alpha: 0.4)
+                : const Color(0xFFD1D5DB),
+            width: _hasImage ? 2 : 1,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: _hasImage ? _Preview(
+          pickedPath: pickedPath,
+          existingUrl: existingUrl,
+          onRemove: onRemove,
+          onReplace: onPick,
+        ) : _Placeholder(),
+      ),
+    );
+  }
+}
+
+class _Placeholder extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Container(
+          width: 56,
+          height: 56,
+          decoration: BoxDecoration(
+            color: AppTheme.accentLight,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: const Icon(Icons.add_photo_alternate_rounded,
+              color: AppTheme.accent, size: 28),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          'Tap to choose from Gallery',
+          style: GoogleFonts.poppins(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            color: AppTheme.accent,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          'JPG, PNG — recommended 16:9',
+          style: GoogleFonts.poppins(
+            fontSize: 12,
+            color: AppTheme.textHint,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Preview extends StatelessWidget {
+  final String? pickedPath;
+  final String? existingUrl;
+  final VoidCallback onRemove;
+  final VoidCallback onReplace;
+
+  const _Preview({
+    required this.pickedPath,
+    required this.existingUrl,
+    required this.onRemove,
+    required this.onReplace,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget image = pickedPath != null
+        ? Image.file(File(pickedPath!), fit: BoxFit.cover, width: double.infinity)
+        : Image.network(existingUrl!, fit: BoxFit.cover, width: double.infinity,
+            errorBuilder: (_, __, ___) => Container(
+              color: AppTheme.accentLight,
+              child: const Icon(Icons.broken_image_rounded,
+                  color: AppTheme.accent, size: 40),
+            ));
+
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        image,
+        // Dark scrim for button visibility
+        Positioned.fill(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.black.withValues(alpha: 0.0),
+                  Colors.black.withValues(alpha: 0.45),
+                ],
+              ),
+            ),
+          ),
+        ),
+        // Action buttons
+        Positioned(
+          bottom: 10,
+          right: 10,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _ActionBtn(
+                icon: Icons.edit_rounded,
+                label: 'Replace',
+                onTap: onReplace,
+              ),
+              const SizedBox(width: 8),
+              _ActionBtn(
+                icon: Icons.delete_rounded,
+                label: 'Remove',
+                onTap: onRemove,
+                isDestructive: true,
+              ),
+            ],
+          ),
+        ),
+        // "Image selected" badge top-left
+        if (pickedPath != null)
+          Positioned(
+            top: 10,
+            left: 10,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              decoration: BoxDecoration(
+                color: AppTheme.success,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.check_rounded,
+                      color: Colors.white, size: 12),
+                  const SizedBox(width: 4),
+                  Text(
+                    'Image selected',
+                    style: GoogleFonts.poppins(
+                      color: Colors.white,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _ActionBtn extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool isDestructive;
+
+  const _ActionBtn({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.isDestructive = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          color: isDestructive
+              ? AppTheme.error.withValues(alpha: 0.9)
+              : Colors.black.withValues(alpha: 0.55),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, color: Colors.white, size: 14),
+            const SizedBox(width: 4),
+            Text(
+              label,
+              style: GoogleFonts.poppins(
+                color: Colors.white,
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

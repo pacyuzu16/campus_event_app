@@ -1,9 +1,30 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import '../models/event.dart';
 import '../theme/app_theme.dart';
+
+/// Returns an image widget that handles both local file paths and network URLs.
+Widget buildEventImage({
+  required String? imageUrl,
+  required Color fallbackColor,
+  required Widget fallback,
+  BoxFit fit = BoxFit.cover,
+}) {
+  if (imageUrl == null || imageUrl.isEmpty) return fallback;
+  if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) {
+    return CachedNetworkImage(
+      imageUrl: imageUrl,
+      fit: fit,
+      placeholder: (_, __) => fallback,
+      errorWidget: (_, __, ___) => fallback,
+    );
+  }
+  // Local file path
+  return Image.file(File(imageUrl), fit: fit, errorBuilder: (_, __, ___) => fallback);
+}
 
 /// Standard vertical event card used in the events list.
 class EventCard extends StatelessWidget {
@@ -34,26 +55,14 @@ class EventCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  event.imageUrl != null
-                      ? CachedNetworkImage(
-                          imageUrl: event.imageUrl!,
-                          fit: BoxFit.cover,
-                          placeholder: (_, __) => Container(
-                            color: AppTheme.categoryBg(event.category),
-                            child: Icon(Icons.event_rounded,
-                                color: catColor, size: 40),
-                          ),
-                          errorWidget: (_, __, ___) => Container(
-                            color: AppTheme.categoryBg(event.category),
-                            child: Icon(Icons.event_rounded,
-                                color: catColor, size: 40),
-                          ),
-                        )
-                      : Container(
-                          color: AppTheme.categoryBg(event.category),
-                          child:
-                              Icon(Icons.event_rounded, color: catColor, size: 40),
-                        ),
+                  buildEventImage(
+                    imageUrl: event.imageUrl,
+                    fallbackColor: AppTheme.categoryBg(event.category),
+                    fallback: Container(
+                      color: AppTheme.categoryBg(event.category),
+                      child: Icon(Icons.event_rounded, color: catColor, size: 40),
+                    ),
+                  ),
                   // Gradient overlay
                   Positioned.fill(
                     child: DecoratedBox(
@@ -63,7 +72,7 @@ class EventCard extends StatelessWidget {
                           end: Alignment.bottomCenter,
                           colors: [
                             Colors.transparent,
-                            Colors.black.withOpacity(0.35)
+                            Colors.black.withValues(alpha: 0.35)
                           ],
                           stops: const [0.5, 1.0],
                         ),
@@ -146,7 +155,7 @@ class EventCard extends StatelessWidget {
                   const SizedBox(height: 10),
                   Row(
                     children: [
-                      Icon(Icons.people_rounded,
+                      const Icon(Icons.people_rounded,
                           size: 14, color: AppTheme.textSecondary),
                       const SizedBox(width: 4),
                       Text(
@@ -225,16 +234,11 @@ class FeaturedEventCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  event.imageUrl != null
-                      ? CachedNetworkImage(
-                          imageUrl: event.imageUrl!,
-                          fit: BoxFit.cover,
-                          placeholder: (_, __) => Container(
-                              color: AppTheme.categoryBg(event.category)),
-                          errorWidget: (_, __, ___) => Container(
-                              color: AppTheme.categoryBg(event.category)),
-                        )
-                      : Container(color: AppTheme.categoryBg(event.category)),
+                  buildEventImage(
+                    imageUrl: event.imageUrl,
+                    fallbackColor: AppTheme.categoryBg(event.category),
+                    fallback: Container(color: AppTheme.categoryBg(event.category)),
+                  ),
                   Positioned.fill(
                     child: DecoratedBox(
                       decoration: BoxDecoration(
@@ -243,7 +247,7 @@ class FeaturedEventCard extends StatelessWidget {
                           end: Alignment.bottomCenter,
                           colors: [
                             Colors.transparent,
-                            Colors.black.withOpacity(0.45)
+                            Colors.black.withValues(alpha: 0.45)
                           ],
                           stops: const [0.4, 1.0],
                         ),
@@ -278,7 +282,7 @@ class FeaturedEventCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 7, vertical: 3),
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.45),
+                        color: Colors.black.withValues(alpha: 0.45),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Row(

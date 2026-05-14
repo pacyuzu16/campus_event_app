@@ -16,7 +16,7 @@ class OrganizerShell extends StatelessWidget {
           color: AppTheme.surface,
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF000000).withOpacity(0.06),
+              color: const Color(0xFF000000).withValues(alpha: 0.06),
               blurRadius: 20,
               offset: const Offset(0, -4),
             ),
